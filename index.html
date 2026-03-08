@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAZEN - INSTA BAN</title>
+    <style>
+        :root { --red: #ff0000; --dark: #050505; --gray: rgba(18, 18, 18, 0.9); }
+        
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: black; font-family: 'Arial', sans-serif; }
+
+        /* Background Matrix */
+        #matrix { position: fixed; top: 0; left: 0; z-index: 1; }
+
+        /* Menu Lateral */
+        .menu-icon { position: absolute; top: 20px; left: 20px; cursor: pointer; z-index: 100; padding: 10px; background: rgba(0,0,0,0.5); border-radius: 5px; }
+        .bar { width: 30px; height: 3px; background-color: var(--red); margin: 6px 0; box-shadow: 0 0 5px var(--red); }
+        
+        .sidebar { position: fixed; left: -280px; top: 0; width: 260px; height: 100%; background: var(--gray); border-right: 2px solid var(--red); transition: 0.5s; padding-top: 80px; z-index: 99; }
+        .sidebar.active { left: 0; }
+        .sidebar a { padding: 15px 25px; text-decoration: none; font-size: 14px; color: white; display: block; border-bottom: 1px solid #333; transition: 0.3s; }
+        .sidebar a:hover { background: var(--red); color: white; }
+
+        /* Containers */
+        .container { position: relative; z-index: 10; background: var(--gray); border: 2px solid var(--red); padding: 40px 30px; border-radius: 12px; width: 340px; box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); text-align: center; margin: auto; top: 50%; transform: translateY(-50%); }
+        
+        h1, h2 { color: var(--red); text-transform: uppercase; margin-bottom: 25px; letter-spacing: 3px; text-shadow: 0 0 10px var(--red); }
+        input { width: 90%; padding: 14px; margin: 12px 0; background: #000; border: 1px solid #333; color: white; border-radius: 6px; outline: none; }
+        input:focus { border-color: var(--red); box-shadow: 0 0 8px var(--red); }
+        
+        button { width: 100%; padding: 14px; background: var(--red); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 6px; text-transform: uppercase; margin-top: 15px; transition: 0.4s; }
+        button:hover { background: #900; box-shadow: 0 0 15px var(--red); }
+        
+        .hidden { display: none; }
+        #status { margin-top: 20px; font-size: 13px; font-weight: bold; color: #ff4d4d; }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <!-- Menu Hambúrguer -->
+    <div class="menu-icon" onclick="toggleSidebar()">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <!-- Sidebar Suporte -->
+    <div id="sidebar" class="sidebar">
+        <a href="#" style="color: var(--red); font-weight: bold; text-align: center;">PAINEL ROME</a>
+        <a href="mailto:suporthazen1@gmail.com">Suporte: suporthazen1@gmail.com</a>
+        <a href="#" onclick="location.reload()">Desconectar</a>
+    </div>
+
+    <!-- Login -->
+    <div id="login-box" class="container">
+        <h1>LOGIN VIP</h1>
+        <input type="text" id="user" placeholder="USUÁRIO">
+        <input type="password" id="pass" placeholder="SENHA">
+        <button onclick="login()">ACESSAR SISTEMA</button>
+    </div>
+
+    <!-- Painel de Operação -->
+    <div id="panel-box" class="container hidden">
+        <h2>INSTAGRAM BAN</h2>
+        <input type="text" id="target" placeholder="@ DO ALVO">
+        <button onclick="startBan()">EXECUTAR BANIMENTO</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // Configuração da Animação Matrix
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+
+        const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) drops[x] = 1;
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff0000"; // Cor Vermelha
+            ctx.font = fontSize + "px arial";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        // Funções do Painel
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function login() {
+            if(document.getElementById('user').value === "vip1938" && document.getElementById('pass').value === "hazendvxz") {
+                document.getElementById('login-box').classList.add('hidden');
+                document.getElementById('panel-box').classList.remove('hidden');
+            } else {
+                alert("ACESSO NEGADO!");
+            }
+        }
+
+        function startBan() {
+            const target = document.getElementById('target').value;
+            const status = document.getElementById('status');
+            if(!target) return alert("INSIRA O @ DO ALVO!");
+            
+            status.innerHTML = "CONECTANDO AO BAN_FORCE...";
+            setTimeout(() => { status.innerHTML = "EXTRAINDO ID DE " + target + "..."; }, 1500);
+            setTimeout(() => { status.innerHTML = "SOLICITANDO BANIMENTO..."; }, 3000);
+            setTimeout(() => { 
+                status.innerHTML = "CONTA " + target + " DESATIVADA!"; 
+                status.style.color = "#00ff00";
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
+
+  
